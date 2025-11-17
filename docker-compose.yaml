@@ -1,0 +1,16 @@
+volumes:
+  fastapi-postgresql-postgres-data:
+    driver: local
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: fastapi-postgresql-postgres
+    volumes:
+      - fastapi-postgresql-postgres-data:/var/lib/postgresql/data
+    ports:
+      - '7654:5432'
+    environment:
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_DB=homestead
+      - POSTGRES_USER=homestead
